@@ -9,6 +9,10 @@
 <img width="1918" height="988" alt="Screenshot From 2026-11-02 21-49-42" src="https://github.com/user-attachments/assets/30f17702-7017-4799-81d9-0fc1d5b0f76e" />
 <img width="1918" height="988" alt="Screenshot From 2026-11-02 21-49-26" src="https://github.com/user-attachments/assets/57dd193f-3f65-45a4-b5a5-4712da06571b" />
 <img width="1918" height="988" alt="Screenshot From 2026-11-02 21-50-37" src="https://github.com/user-attachments/assets/4ff593c2-70a0-419a-95c5-333dbd431a61" />
+<img width="1088" height="936" alt="image" src="https://github.com/user-attachments/assets/6111997d-00f5-421a-a6c0-906aa0b63934" />
+<img width="1088" height="936" alt="image" src="https://github.com/user-attachments/assets/c28207b9-d5fe-4344-94bb-dc6206c33593" />
+<img width="1088" height="931" alt="image" src="https://github.com/user-attachments/assets/f9cf2127-a14f-4281-9d97-7d649124796b" />
+
 
 # 🍢 NemuSnack - Platform Pemetaan & Direktori Jajanan Kaki Lima (PKL)
 > Proyek Pengembangan Aplikasi Web (PAW) - Arsitektur MVC, REST API CRUD, PostgreSQL, dan Middleware Logger.
