@@ -13,6 +13,24 @@
 <img width="1088" height="936" alt="image" src="https://github.com/user-attachments/assets/c28207b9-d5fe-4344-94bb-dc6206c33593" />
 <img width="1088" height="931" alt="image" src="https://github.com/user-attachments/assets/f9cf2127-a14f-4281-9d97-7d649124796b" />
 
+========== Tugas Praktikum 12 =========
+1. Pengujian untuk membobol masuk ke sistem dengan menggunakan email dan password 'OR'1'='1 (Aman)
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/91bdceb4-9e91-4027-a565-fd06b87e2332" />
+2. Memasukkan data harga dengan nilai yang sangat besar (Aman)
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/35863d97-451a-4dad-9075-a283a8481335" />
+3. Mengosongkan salah satu input (Aman)
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/80f76b45-5538-4ae7-bc78-fc130870d369" />
+4. Nomor whatsapp diisi huruf (Data tetap masuk)
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/46035ab0-6121-42fe-9b82-cbbfebcdef08" />
+5. Spasi pada awal dan akhir input dihapus otomatis oleh sistem (Aman)
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/5a7d1fac-88e5-4464-8653-f8b2528c1aa7" />
+6. Uji coba pyload (Aman)
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/9c8aa17c-81b5-4463-8c26-52aed404a36e" />
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/1de87114-53eb-4d46-a1fb-ba9b7aa54209" />
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/7fbf4379-be12-4a04-8df4-b2e1740bdc77" />
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/c1fa6f34-e04e-49ec-9ecd-8cabf865bd69" />
+<img width="1851" height="988" alt="Screenshot From 2026-12-08 19-32-21" src="https://github.com/user-attachments/assets/02fcb627-e977-4b3e-b595-c8007377786e" /> 
+=======================================
 
 # 🍢 NemuSnack - Platform Pemetaan & Direktori Jajanan Kaki Lima (PKL)
 > Proyek Pengembangan Aplikasi Web (PAW) - Arsitektur MVC, REST API CRUD, PostgreSQL, dan Middleware Logger.
