@@ -12,6 +12,7 @@ const session = require('express-session');
 // Konfigurasi aplikasi & database
 const appConfig = require('./config/appConfig');
 const db = require('./config/db');
+const telegramService = require('./services/telegram.service');
 
 // Middleware
 const loggerMiddleware = require('./middlewares/loggerMiddleware');
@@ -130,7 +131,7 @@ app.use((err, req, res, next) => {
 
 // 10. Menjalankan Server
 if (require.main === module) {
-  app.listen(appConfig.port, () => {
+  const server = app.listen(appConfig.port, () => {
     console.log(`=================================================`);
     console.log(`  🚀 ${appConfig.appName} Server is running`);
     console.log(`  🌐 Local URL    : http://localhost:${appConfig.port}`);
@@ -142,7 +143,18 @@ if (require.main === module) {
     console.log(`  🏪 Penjual Dash : http://localhost:${appConfig.port}/penjual/dashboard`);
     console.log(`  🏷️ Environment  : ${appConfig.env}`);
     console.log(`=================================================`);
+
+    // Aktifkan Telegram Bot Long Polling (hanya 1 proses aktif)
+    telegramService.startPolling();
   });
+
+  const gracefulShutdown = () => {
+    telegramService.stopPolling();
+    server.close(() => process.exit(0));
+  };
+
+  process.on('SIGINT', gracefulShutdown);
+  process.on('SIGTERM', gracefulShutdown);
 }
 
 module.exports = app;

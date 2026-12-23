@@ -10,6 +10,7 @@ const userModel = require('../models/userModel');
 const reviewModel = require('../models/reviewModel');
 const logModel = require('../models/logModel');
 const loggerMiddleware = require('../middlewares/loggerMiddleware');
+const telegramService = require('../services/telegram.service');
 
 // 1. Endpoint status ketersediaan API -> GET /api/status
 router.get('/status', productController.getStatus);
@@ -126,6 +127,11 @@ router.post('/produk/:id/reviews', async (req, res) => {
       userId,
       rating: ratingValue,
       comment
+    });
+
+    await telegramService.notifyNewReview({
+      review: newReview,
+      productName: `Produk #${id}`
     });
 
     return res.status(201).json({

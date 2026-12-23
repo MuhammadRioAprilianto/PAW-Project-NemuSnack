@@ -6,6 +6,7 @@
 
 const productModel = require('../models/productModel');
 const appConfig = require('../config/appConfig');
+const telegramService = require('../services/telegram.service');
 
 const productController = {
   /**
@@ -132,6 +133,15 @@ const productController = {
         whatsapp: whatsapp || '',
         description: description || '',
         image: image || '/assets/images/kebab-placeholder.svg'
+      });
+
+      const sellerName = (req.session && req.session.user && req.session.user.name)
+        ? req.session.user.name
+        : `Seller #${seller_id}`;
+
+      await telegramService.notifyNewProduct({
+        product: newProduct,
+        sellerName
       });
 
       return res.status(201).json({

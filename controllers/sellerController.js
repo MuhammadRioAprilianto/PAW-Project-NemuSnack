@@ -12,6 +12,7 @@ const userModel = require('../models/userModel');
 const reviewModel = require('../models/reviewModel');
 const formatCurrency = require('../utils/formatCurrency');
 const appConfig = require('../config/appConfig');
+const telegramService = require('../services/telegram.service');
 
 const sellerController = {
   /**
@@ -68,7 +69,7 @@ const sellerController = {
         return res.redirect('/penjual/dashboard?error=Nama+dan+harga+produk+wajib+diisi');
       }
 
-      await productModel.createProduct({
+      const newProduct = await productModel.createProduct({
         seller_id: sellerId,
         name,
         category: category || 'Lainnya',
@@ -79,6 +80,16 @@ const sellerController = {
         whatsapp: whatsapp || req.session.user.phone || '',
         description: description || '',
         image: req.file ? `/uploads/${req.file.filename}` : '/assets/images/snack-placeholder.svg'
+      });
+
+      await telegramService.notifyNewProduct({
+        product: {
+          id: newProduct?.id,
+          name: newProduct?.name || name,
+          category: newProduct?.category || category || 'Lainnya',
+          price: newProduct?.price ?? parseInt(price, 10)
+        },
+        sellerName: req.session.user.name || 'Pedagang NemuSnack'
       });
 
       res.redirect('/penjual/dashboard?msg=Produk+baru+berhasil+ditambahkan');

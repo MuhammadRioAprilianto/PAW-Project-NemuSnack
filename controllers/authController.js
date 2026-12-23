@@ -5,6 +5,7 @@
 
 const userModel = require('../models/userModel');
 const appConfig = require('../config/appConfig');
+const telegramService = require('../services/telegram.service');
 
 const authController = {
   /**
@@ -150,6 +151,8 @@ const authController = {
         role: assignedRole,
         phone: phone || ''
       });
+
+      await telegramService.notifyNewUser({ user: newUser });
 
       // Otomatis login
       req.session.user = {
