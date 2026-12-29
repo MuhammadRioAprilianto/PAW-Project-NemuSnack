@@ -382,14 +382,22 @@
         </div>
       </div>
 
-      <!-- Error Alert Box -->
-      <div id="ai-error-box" class="hidden mx-6 sm:mx-8 mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-start space-x-2.5">
-        <span class="text-base">!</span>
-        <div class="flex-1">
-          <strong class="font-bold block mb-0.5">Pemberitahuan Layanan AI:</strong>
-          <span id="ai-error-message">Asisten sedang mengalami kendala. Silakan coba kembali.</span>
+      <!-- Error / Validation Alert Box -->
+      <div id="ai-error-box" role="alert" aria-live="polite" class="hidden mx-6 sm:mx-8 my-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 items-start space-x-3 shadow-sm transition-all">
+        <div id="ai-error-icon" class="w-7 h-7 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          </svg>
         </div>
-        <button onclick="dismissAiError()" type="button" class="text-red-400 hover:text-red-700 font-bold ml-2">✕</button>
+        <div class="flex-1 min-w-0">
+          <strong id="ai-error-title" class="font-extrabold block mb-0.5">Pemberitahuan Layanan AI</strong>
+          <span id="ai-error-message" class="leading-relaxed">Asisten sedang mengalami kendala. Silakan coba kembali.</span>
+        </div>
+        <button id="ai-error-close" onclick="dismissAiError()" type="button" aria-label="Tutup pemberitahuan" class="text-red-400 hover:text-red-700 font-bold ml-2 p-1 rounded-lg transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
 
       <!-- Input Form -->
@@ -482,10 +490,13 @@
 </section>
 
 <!-- SCRIPT PETA INTERAKTIF & AI REKOMENDASI -->
+<script type="application/json" id="vendors-data">
+  <%- JSON.stringify(activeSellers).replace(/</g, '\\u003c') %>
+</script>
 <script>
   let mapInstance = null;
   let mapLayers = [];
-  let vendorsData = <%- JSON.stringify(activeSellers).replace(/</g, '\\u003c') %>;
+  let vendorsData = JSON.parse(document.getElementById('vendors-data').textContent);
   let currentMapFilter = 'all';
 
   // Inisialisasi Peta Leaflet.js
@@ -626,7 +637,11 @@
   const btnIcon = document.getElementById('ai-btn-icon');
   const charCounter = document.getElementById('ai-char-counter');
   const errorBox = document.getElementById('ai-error-box');
+  const errorIcon = document.getElementById('ai-error-icon');
+  const errorTitle = document.getElementById('ai-error-title');
   const errorMessage = document.getElementById('ai-error-message');
+  const errorClose = document.getElementById('ai-error-close');
+  let activeAlertType = null;
 
   // Update counter karakter
   if (chatInput && charCounter) {
@@ -637,6 +652,10 @@
         charCounter.classList.add('text-red-500', 'font-bold');
       } else {
         charCounter.classList.remove('text-red-500', 'font-bold');
+      }
+
+      if (activeAlertType === 'warning' && chatInput.value.trim().length > 0) {
+        dismissAiError();
       }
     });
   }
@@ -736,17 +755,63 @@
     }
   }
 
-  function showAiError(msg) {
-    if (errorBox && errorMessage) {
-      errorMessage.textContent = msg;
-      errorBox.classList.remove('hidden');
+  function setInputWarningState(isWarning) {
+    if (!chatInput) return;
+    if (isWarning) {
+      chatInput.classList.remove('border-gray-200');
+      chatInput.classList.add('border-brand-orange', 'ring-2', 'ring-brand-orange/25', 'bg-brand-orange-light/30');
+      chatInput.setAttribute('aria-invalid', 'true');
+    } else {
+      chatInput.classList.remove('border-brand-orange', 'ring-2', 'ring-brand-orange/25', 'bg-brand-orange-light/30');
+      chatInput.classList.add('border-gray-200');
+      chatInput.removeAttribute('aria-invalid');
     }
+  }
+
+  function showAiError(msg, type = 'error') {
+    if (!errorBox || !errorMessage) return;
+
+    const isWarning = type === 'warning';
+    activeAlertType = isWarning ? 'warning' : 'error';
+
+    if (isWarning) {
+      errorBox.className = 'mx-6 sm:mx-8 my-4 p-4 rounded-2xl bg-brand-orange-light border border-brand-orange/30 text-xs text-orange-900 flex items-start space-x-3 shadow-sm transition-all';
+      if (errorIcon) {
+        errorIcon.className = 'w-7 h-7 rounded-full bg-brand-orange text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm';
+      }
+      if (errorTitle) {
+        errorTitle.textContent = 'Pertanyaan Belum Diisi';
+        errorTitle.className = 'font-extrabold block mb-0.5 text-brand-orange';
+      }
+      if (errorClose) {
+        errorClose.className = 'text-brand-orange/70 hover:text-brand-orange-hover font-bold ml-2 p-1 rounded-lg transition-colors';
+      }
+      setInputWarningState(true);
+    } else {
+      errorBox.className = 'mx-6 sm:mx-8 my-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-start space-x-3 shadow-sm transition-all';
+      if (errorIcon) {
+        errorIcon.className = 'w-7 h-7 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5';
+      }
+      if (errorTitle) {
+        errorTitle.textContent = 'Pemberitahuan Layanan AI';
+        errorTitle.className = 'font-extrabold block mb-0.5 text-red-700';
+      }
+      if (errorClose) {
+        errorClose.className = 'text-red-400 hover:text-red-700 font-bold ml-2 p-1 rounded-lg transition-colors';
+      }
+      setInputWarningState(false);
+    }
+
+    errorMessage.textContent = msg;
   }
 
   function dismissAiError() {
     if (errorBox) {
       errorBox.classList.add('hidden');
+      errorBox.classList.remove('flex');
     }
+    activeAlertType = null;
+    setInputWarningState(false);
   }
 
   async function askAiPrompt(promptText) {
@@ -760,7 +825,11 @@
     e.preventDefault();
     if (!chatInput) return;
     const query = chatInput.value.trim();
-    if (!query) return;
+    if (!query) {
+      showAiError('Input tidak boleh kosong. Silakan tulis pertanyaan seputar jajanan, harga, atau lapak PKL terlebih dahulu.', 'warning');
+      chatInput.focus();
+      return;
+    }
     await submitChatMessage(query);
   }
 
